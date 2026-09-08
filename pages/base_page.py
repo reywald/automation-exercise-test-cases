@@ -32,3 +32,7 @@ class BasePage:
 
     def loggedin_user(self, username=""):
         return self.page.get_by_text(f"Logged in as {username}")
+
+    def verify_page(self):
+        raise NotImplementedError(
+            "This function must be implemented in all pages.")
