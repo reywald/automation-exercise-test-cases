@@ -1,0 +1,20 @@
+[project]
+name = "automation-exercise"
+version = "0.1.0"
+description = "An implementation of the Test Cases in the https://automationexercises.com website"
+readme = "README.md"
+authors = [
+    { name = "ikechukwu.agbarakwe", email = "iaweepingsaint@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "playwright>=1.62.0",
+    "pytest>=9.1.1",
+]
+
+[project.scripts]
+automation-exercise = "automation_exercise:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
