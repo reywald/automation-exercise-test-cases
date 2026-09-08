@@ -8,9 +8,9 @@ class HomePage(BasePage):
         super().__init__(page)
 
         # web elements
-        self.__header1 = page.get_by_text("AutomationExercise").nth(0)
+        self.__header1 = page.get_by_text("AutomationExercise").first
         self.__header2 = page.get_by_text(
-            "Full-Fledged practice website for Automation Engineers").nth(0)
+            "Full-Fledged practice website for Automation Engineers").first
 
     def verify_page(self):
         expect(self.__header1).to_be_visible()
