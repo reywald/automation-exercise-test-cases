@@ -17,6 +17,8 @@ class SignupLoginPage(BasePage):
         self.__login_button = page.get_by_role("button", name="Login")
         self.__login_error = page.get_by_text(
             "Your email or password is incorrect!")
+        self.__register_error = page.get_by_text(
+            "Email Address already exist!")
 
         # Signup form
         self.__register_heading = page.get_by_role(
@@ -49,3 +51,6 @@ class SignupLoginPage(BasePage):
 
     def verify_login_error(self):
         expect(self.__login_error).to_be_visible()
+
+    def verify_register_error(self):
+        expect(self.__register_error).to_be_visible()
