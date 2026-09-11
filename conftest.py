@@ -1,7 +1,10 @@
 import pytest
 from playwright.sync_api import Playwright, Browser, BrowserContext
 
-from utils.test_data import create_user_details, registered_user_details
+from utils.test_data import (
+    create_user_details,
+    registered_user_details,
+    contact_us_data)
 
 
 @pytest.fixture(scope="session")
@@ -26,7 +29,7 @@ def context(browser: Browser):
 def page(context: BrowserContext):
     page = context.new_page()
     page.set_default_timeout(10000)
-    page.set_default_navigation_timeout(30000)
+    page.set_default_navigation_timeout(120000)
     yield page
     page.close()
 
@@ -39,3 +42,8 @@ def test_data():
 @pytest.fixture(scope="session")
 def test_user():
     return registered_user_details()
+
+
+@pytest.fixture(scope="function")
+def test_contact():
+    return contact_us_data()

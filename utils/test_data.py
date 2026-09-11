@@ -1,4 +1,5 @@
 from faker import Faker
+from pathlib import Path
 
 fake = Faker("en_US")
 # Faker.seed(19)
@@ -47,3 +48,25 @@ def create_user_details():
         "zipcode": fake.postalcode(),
         "mobile_number": fake.phone_number()
     }
+
+
+def contact_us_data():
+    return {
+        "fullname": fake.name(),
+        "email": fake.free_email(),
+        "subject": fake.text(max_nb_chars=50),
+        "message": fake.sentence(nb_words=100, variable_nb_words=True),
+        "file_path": file_data()
+    }
+
+
+def file_data():
+    TEST_FILE_PATH = Path(__file__).parents[1] / "tests/test_files"
+    file_name = fake.file_name(category="text")
+    file_contents = fake.sentence(nb_words=400, variable_nb_words=True)
+
+    full_file_path = TEST_FILE_PATH / file_name
+    with full_file_path.open("w", encoding="utf-8") as fwrite:
+        fwrite.write(file_contents)
+
+    return full_file_path.absolute()

@@ -4,6 +4,8 @@ from playwright.sync_api import expect, Page
 class BasePage:
     def __init__(self, page: Page) -> None:
         self.page = page
+
+        # Navigation menus
         self.__home_button = page.get_by_role("link", name="Home")
         self.__products_button = page.get_by_role("link", name="Products")
         self.__cart_button = page.get_by_role("link", name="Cart")
@@ -11,6 +13,9 @@ class BasePage:
             "link", name="Signup / Login")
         self.__logout_button = page.get_by_role("link", name="Logout")
         self.__delete_button = page.get_by_role("link", name="Delete Account")
+        self.__contact_us_button = page.get_by_role("link", name="Contact us")
+        self.__test_cases_button = page.get_by_role(
+            "link", name="Test Cases").first
 
         # Subscription elements
         self.__subscription_header = page.get_by_text("SUBSCRIPTION")
@@ -29,8 +34,14 @@ class BasePage:
     def access_signup_login(self):
         self.__signup_login_button.click()
 
+    def access_test_cases(self):
+        self.__test_cases_button.click()
+
     def access_cart(self):
         self.__cart_button.click()
+
+    def access_contact_us(self):
+        self.__contact_us_button.click()
 
     def delete_account(self):
         self.__delete_button.click()

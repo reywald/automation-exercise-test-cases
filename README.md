@@ -4,12 +4,12 @@
 - [x] Test Case 3: Login User with incorrect email and password
 - [x] Test Case 4: Logout User
 - [x] Test Case 5: Register User with existing email
-- [ ] Test Case 6: Contact Us Form
-- [ ] Test Case 7: Verify Test Cases Page
+- [x] Test Case 6: Contact Us Form
+- [x] Test Case 7: Verify Test Cases Page
 - [x] Test Case 8: Verify All Products and product detail page
 - [x] Test Case 9: Search Product
-- [ ] Test Case 10: Verify Subscription in home page
-- [ ] Test Case 11: Verify Subscription in Cart page
+- [x] Test Case 10: Verify Subscription in home page
+- [x] Test Case 11: Verify Subscription in Cart page
 - [ ] Test Case 12: Add Products in Cart
 - [ ] Test Case 13: Verify Product quantity in Cart
 - [ ] Test Case 14: Place Order: Register while Checkout
