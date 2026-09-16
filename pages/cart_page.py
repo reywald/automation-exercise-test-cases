@@ -9,8 +9,57 @@ class CartPage(BasePage):
         super().__init__(page)
 
         # Web elements
-        self.__page_crumb = page.get_by_text("Shopping Cart")
+        self.__page_crumb = page.get_by_text("Shopping Cart", exact=True).first
+        self.__checkout_button = page.get_by_text("Proceed To Checkout")
+        self.__cart_table = page.locator("#cart_info_table")
+        self.__cart_item = self.__cart_table.locator("tbody>tr")
+        self.__cart_item_image = "td.cart_product a img"
+        self.__cart_item_description = "td.cart_description"
+        self.__cart_item_price = "td.cart_price"
+        self.__cart_item_quantity = "td.cart_quantity button"
+        self.__cart_item_total = "td.cart_total"
+        self.__cart_item_delete = "td.cart_delete a"
+
+    def verify_cart_items(self, selected_products):
+        """
+        Verify that the cart items match the selected products
+
+        Structure:
+            cart_description = {product_name} {category}
+            price = {product_price}
+            quantity = {product_quantity}
+            total = {product_price} * {product_quantity}
+        """
+        for idx, item in enumerate(selected_products):
+            expect(self.__cart_item.nth(idx).locator(
+                self.__cart_item_image)).to_be_visible()
+            expect(self.__cart_item.nth(idx).locator(
+                self.__cart_item_description)).to_contain_text(item["name"])
+
+            if "category" in item:
+                expect(self.__cart_item.nth(idx).locator(
+                    self.__cart_item_description)).to_contain_text(item["category"])
+
+            expect(self.__cart_item.nth(idx).locator(
+                self.__cart_item_price)).to_have_text(item["price"])
+            expect(self.__cart_item.nth(idx).locator(
+                self.__cart_item_quantity)).to_have_text(item["quantity"])
+
+            note, __, price = item["price"].partition(" ")
+            expected_total = f"{note}{__}{int(price) * int(item["quantity"])}"
+            expect(self.__cart_item.nth(idx).locator(
+                self.__cart_item_total)).to_have_text(expected_total)
+            expect(self.__cart_item.nth(idx).locator(
+                self.__cart_item_delete)).to_be_visible()
+
+    def delete_item(self, product_name: str):
+        """
+        Delete an item in the cart given its product name
+        """
 
     def verify_page(self):
         expect(self.page).to_have_url("view_cart")
         expect(self.__page_crumb).to_be_visible()
+        if self.__cart_table.is_visible():
+            expect(self.__checkout_button).to_be_visible()
+            expect(self.__cart_table.locator("tr")).not_to_have_count(0)
