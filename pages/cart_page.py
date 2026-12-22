@@ -56,6 +56,10 @@ class CartPage(BasePage):
         """
         Delete an item in the cart given its product name
         """
+        target_product = self.__cart_item.filter(has_text=product_name)
+        expect(target_product).to_be_visible()
+        target_product.locator(self.__cart_item_delete).click()
+        expect(target_product).not_to_be_visible()
 
     def verify_page(self):
         expect(self.page).to_have_url("view_cart")

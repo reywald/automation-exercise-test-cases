@@ -9,7 +9,8 @@ from utils.test_data import (
 
 @pytest.fixture(scope="session")
 def browser(playwright: Playwright):
-    browser = playwright.chromium.launch(channel="chrome", headless=False)
+    browser = playwright.chromium.launch(
+        channel="chrome", headless=False, args=["--start-maximized"])
     yield browser
     browser.close()
 
@@ -18,6 +19,7 @@ def browser(playwright: Playwright):
 def context(browser: Browser):
     context = browser.new_context(
         base_url="https://automationexercise.com/",
+        no_viewport=True,
         # record_video_dir="videos/",
         # record_video_size={"width": 640, "height": 480}
     )

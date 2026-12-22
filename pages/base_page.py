@@ -8,7 +8,7 @@ class BasePage:
         # Navigation menus
         self.__home_button = page.get_by_role("link", name="Home")
         self.__products_button = page.get_by_role("link", name="Products")
-        self.__cart_button = page.get_by_role("link", name="Cart")
+        self.__cart_button = page.get_by_role("link", name=" Cart")
         self.__signup_login_button = page.get_by_role(
             "link", name="Signup / Login")
         self.__logout_button = page.get_by_role("link", name="Logout")

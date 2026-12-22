@@ -38,16 +38,16 @@ class ProductListPage(BasePage):
         """
         Check if a modal dialog overlays the product list page
         """
-        if self.page.locator("iframe[name^='aswift_']").nth(1).content_frame.locator(
+        if self.page.locator("iframe[name='aswift_3']").content_frame.locator(
                 "#ad_position_box").is_visible():
-            self.page.locator("iframe[name^='aswift_']").nth(1).content_frame.get_by_role(
+            self.page.locator("iframe[name='aswift_3']").content_frame.get_by_role(
                 "button", name="Close ad").click()
 
     def check_and_close_ad(self):
         """
         Check if an ad iframe overlays the bottom of a product
         """
-        if self.page.locator("iframe[name^='aswift_']").nth(1).content_frame.locator(
+        if self.page.locator("iframe[name='aswift_3']").content_frame.locator(
             "iframe[name='ad_iframe']").content_frame.get_by_role(
                 "link", name="Click Here").is_visible():
             self.page.locator(".grippy-host").click()

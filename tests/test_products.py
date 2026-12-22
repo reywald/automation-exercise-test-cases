@@ -1,4 +1,5 @@
 from playwright.sync_api import expect, Page
+from random import randrange, sample, choice
 
 from pages.home_page import HomePage
 from pages.product_list_page import ProductListPage
@@ -91,7 +92,6 @@ def test_product_quantity_in_cart(page: Page):
     products.verify_page()
     products.check_and_close_ad()
 
-    from random import randrange
     products.view_product_by_index(
         index=randrange(products.get_products_count()))
     product = ProductDetailPage(page)
@@ -110,3 +110,40 @@ def test_product_quantity_in_cart(page: Page):
     cartpage.verify_page()
     # page.pause()
     cartpage.verify_cart_items(selected_products)
+
+
+def test_remove_products_from_cart(page: Page):
+    """
+    Remove products from cart
+    """
+    homepage = HomePage(page)
+    homepage.access_home()
+    homepage.verify_page()
+
+    homepage.access_products()
+    products = ProductListPage(page)
+    page.pause()
+    products.check_and_close_modal()
+    products.verify_page()
+    products.check_and_close_ad()
+
+    # Add random products to cart
+    sample_products = sample(
+        range(products.get_products_count()), k=randrange(1, 5))
+    selected_products = []
+    addToCartModal = AddedToCartModal(page)
+    for idx in sample_products:
+        # page.pause()
+        products.add_product_to_cart_by_index(idx)
+        selected_products.append(products.get_selected_product(idx))
+        addToCartModal.verify_page()
+        addToCartModal.continue_shopping()
+
+    products.access_cart()
+    cartpage = CartPage(page)
+    cartpage.verify_page()
+    cartpage.verify_cart_items(selected_products)
+
+    for target_product in selected_products:
+        # target_product = choice(selected_products)
+        cartpage.delete_item(target_product["name"])
