@@ -25,6 +25,17 @@ class BasePage:
         self.__subscribe_message = page.get_by_text(
             "You have been successfully subscribed!")
 
+        # Modal and popup ads
+        self.__modal_iframe = page.locator("iframe[name='aswift_3']")
+        self.__modal_ad = self.__modal_iframe.content_frame.locator(
+            "#ad_position_box")
+        self.__modal_close_button = self.__modal_iframe.content_frame.get_by_role(
+            "button", name="Close ad")
+        self.__popup_ad = self.__modal_iframe.content_frame.locator(
+            "iframe[name='ad_iframe']").content_frame.get_by_role(
+                "link", name="Click Here")
+        self.__popup_close_button = page.locator(".grippy-host")
+
     def access_home(self):
         self.page.goto("")
 
@@ -62,6 +73,22 @@ class BasePage:
         expect(self.__subscription_header).to_be_visible()
         expect(self.__subscribe_input).to_be_visible()
         expect(self.__subscribe_button).to_be_visible()
+
+    def check_and_close_modal(self):
+        """
+        Check if a modal dialog overlays the product list page
+        """
+        if self.__modal_ad.is_visible():
+            self.__modal_close_button.click(force=True)
+            expect(self.__modal_ad).not_to_be_visible()
+
+    def check_and_close_ad(self):
+        """
+        Check if an ad iframe overlays the bottom of a product
+        """
+        if self.__popup_ad.is_visible():
+            self.__popup_close_button.click(force=True)
+            expect(self.__popup_ad).not_to_be_visible()
 
     def verify_page(self):
         raise NotImplementedError(

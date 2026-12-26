@@ -7,6 +7,8 @@ from pages.product_detail_page import ProductDetailPage
 from pages.searched_products_page import SearchedProductsPage
 from pages.fragments.added_to_cart import AddedToCartModal
 from pages.cart_page import CartPage
+from pages.fragments.category_menu import CategoryMenu
+from pages.category_product_page import CategoryProductPage
 
 
 def test_products_page(page: Page):
@@ -147,3 +149,34 @@ def test_remove_products_from_cart(page: Page):
     for target_product in selected_products:
         # target_product = choice(selected_products)
         cartpage.delete_item(target_product["name"])
+
+
+def test_view_category_products(page: Page):
+    """
+    View category products
+    """
+    homepage = HomePage(page)
+    homepage.access_home()
+    homepage.verify_page()
+
+    categories = CategoryMenu(page)
+    categories.verify_page()
+    categories.click_category("Women")
+    categories.click_sub_category("Dress")
+
+    selected_category = categories.get_selected_category()
+    print(selected_category)
+    dress_category_page = CategoryProductPage(
+        page, selected_menu=selected_category)
+    dress_category_page.verify_page()
+
+    categories.click_category("Men")
+    sub_categories = categories.get_sub_categories("Men")
+    sub_category = choice(sub_categories)
+    categories.click_sub_category(sub_category_name=sub_category)
+
+    selected_category = categories.get_selected_category()
+    print(selected_category)
+    dress_category_page = CategoryProductPage(
+        page, selected_menu=selected_category)
+    dress_category_page.verify_page()
