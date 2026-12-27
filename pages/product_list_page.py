@@ -17,6 +17,8 @@ class ProductListPage(BasePage):
             "heading", level=2, name="ALL PRODUCTS")
         self._category_heading = page.get_by_role(
             "heading", level=2, name="CATEGORY")
+        self._brands_heading = page.get_by_role(
+            "heading", level=2, name="BRANDS")
         self._product_list = page.locator(
             ".features_items .product-image-wrapper")
         self.__product_item = ".productinfo"
@@ -55,6 +57,8 @@ class ProductListPage(BasePage):
         self.__search_button.click()
 
     def verify_page(self):
+        self.check_and_close_modal()
+        self.check_and_close_ad()
         expect(self.page).to_have_url("products")
         expect(self.__special_offer_image).to_be_visible()
         expect(self._heading).to_be_visible()

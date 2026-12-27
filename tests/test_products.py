@@ -8,7 +8,9 @@ from pages.searched_products_page import SearchedProductsPage
 from pages.fragments.added_to_cart import AddedToCartModal
 from pages.cart_page import CartPage
 from pages.fragments.category_menu import CategoryMenu
-from pages.category_product_page import CategoryProductPage
+from pages.fragments.brand_menu import BrandMenu
+from pages.product_category_page import ProductCategoryPage
+from pages.product_brand_page import ProductBrandPage
 
 
 def test_products_page(page: Page):
@@ -124,7 +126,6 @@ def test_remove_products_from_cart(page: Page):
 
     homepage.access_products()
     products = ProductListPage(page)
-    page.pause()
     products.check_and_close_modal()
     products.verify_page()
     products.check_and_close_ad()
@@ -166,7 +167,7 @@ def test_view_category_products(page: Page):
 
     selected_category = categories.get_selected_category()
     print(selected_category)
-    dress_category_page = CategoryProductPage(
+    dress_category_page = ProductCategoryPage(
         page, selected_menu=selected_category)
     dress_category_page.verify_page()
 
@@ -177,6 +178,37 @@ def test_view_category_products(page: Page):
 
     selected_category = categories.get_selected_category()
     print(selected_category)
-    dress_category_page = CategoryProductPage(
+    dress_category_page = ProductCategoryPage(
         page, selected_menu=selected_category)
     dress_category_page.verify_page()
+
+
+def test_view_and_cart_brand_products(page: Page):
+    """
+    View & cart brand products
+    """
+    homepage = HomePage(page)
+    homepage.access_home()
+    homepage.verify_page()
+
+    homepage.access_products()
+    products = ProductListPage(page)
+    products.verify_page()
+
+    brands = BrandMenu(page)
+    brands.verify_page()
+
+    all_brands = brands.get_brands()
+    selected_brand = choice(all_brands)
+    print(selected_brand)
+    brands.click_brand(selected_brand)
+
+    brands_products = ProductBrandPage(page, selected_brand)
+    brands_products.verify_page()
+    
+    selected_brand = choice(all_brands)
+    print(selected_brand)
+    brands.click_brand(selected_brand)
+
+    brands_products = ProductBrandPage(page, selected_brand)
+    brands_products.verify_page()

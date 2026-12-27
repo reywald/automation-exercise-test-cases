@@ -4,7 +4,7 @@ from typing import Dict
 from .product_list_page import ProductListPage
 
 
-class CategoryProductPage(ProductListPage):
+class ProductCategoryPage(ProductListPage):
     """
     Encapsulates the category product page displayed when a user 
     clicks a category menu item.
@@ -26,4 +26,5 @@ class CategoryProductPage(ProductListPage):
         expect(self._heading).to_be_visible()
         expect(self.__bread_crumb).to_be_visible()
         expect(self._category_heading).to_be_visible()
+        expect(self._brands_heading).to_be_visible()
         expect(self._product_list).not_to_have_count(0)
