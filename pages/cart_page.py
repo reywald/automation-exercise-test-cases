@@ -12,13 +12,14 @@ class CartPage(BasePage):
         self.__page_crumb = page.get_by_text("Shopping Cart", exact=True).first
         self.__checkout_button = page.get_by_text("Proceed To Checkout")
         self.__cart_table = page.locator("#cart_info_table")
-        self.__cart_item = self.__cart_table.locator("tbody>tr")
+        self.__cart_item = self.__cart_table.locator("tbody > tr")
         self.__cart_item_image = "td.cart_product a img"
         self.__cart_item_description = "td.cart_description"
         self.__cart_item_price = "td.cart_price"
         self.__cart_item_quantity = "td.cart_quantity button"
         self.__cart_item_total = "td.cart_total"
         self.__cart_item_delete = "td.cart_delete a"
+        self.__empty_cart_message = page.locator("#empty_cart p")
 
     def verify_cart_items(self, selected_products):
         """
@@ -60,6 +61,16 @@ class CartPage(BasePage):
         expect(target_product).to_be_visible()
         target_product.locator(self.__cart_item_delete).click()
         expect(target_product).not_to_be_visible()
+
+    def empty_cart(self):
+        """
+        Delete all items in the cart
+        """
+        for product_item in self.__cart_item.all():
+            product_item.locator(self.__cart_item_delete).click()
+
+        expect(self.__cart_table).not_to_be_visible()
+        expect(self.__empty_cart_message).to_contain_text("Cart is empty!")
 
     def verify_page(self):
         expect(self.page).to_have_url("view_cart")

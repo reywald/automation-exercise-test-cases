@@ -1,4 +1,5 @@
 from playwright.sync_api import expect, Page
+import pytest
 from random import randrange, sample, choice
 
 from pages.home_page import HomePage
@@ -11,6 +12,7 @@ from pages.fragments.category_menu import CategoryMenu
 from pages.fragments.brand_menu import BrandMenu
 from pages.product_category_page import ProductCategoryPage
 from pages.product_brand_page import ProductBrandPage
+from pages.signup_login_page import SignupLoginPage
 
 
 def test_products_page(page: Page):
@@ -43,11 +45,9 @@ def test_search_product(page: Page):
     products.verify_page()
 
     products.search_product("winter top")
-    searchpage = SearchedProductsPage(page)
+    searchpage = SearchedProductsPage(page, search_text="winter top")
     searchpage.verify_page()
-    searchpage.verify_search_result(
-        count=1, product_text="winter top", ignore=True)
-    page.pause()
+    searchpage.verify_search_result(count=1, ignore=True)
 
 
 def test_add_products_to_cart(page: Page):
@@ -67,13 +67,13 @@ def test_add_products_to_cart(page: Page):
 
     selected_products = []
     products.add_product_to_cart_by_index(1)
-    selected_products.append(products.get_selected_product(1))
+    selected_products.append(products.get_selected_product_by_index(1))
     addToCartModal = AddedToCartModal(page)
     addToCartModal.verify_page()
     addToCartModal.continue_shopping()
 
     products.add_product_to_cart_by_index(2)
-    selected_products.append(products.get_selected_product(2))
+    selected_products.append(products.get_selected_product_by_index(2))
     addToCartModal.verify_page()
     addToCartModal.view_cart()
 
@@ -138,7 +138,7 @@ def test_remove_products_from_cart(page: Page):
     for idx in sample_products:
         # page.pause()
         products.add_product_to_cart_by_index(idx)
-        selected_products.append(products.get_selected_product(idx))
+        selected_products.append(products.get_selected_product_by_index(idx))
         addToCartModal.verify_page()
         addToCartModal.continue_shopping()
 
@@ -205,10 +205,61 @@ def test_view_and_cart_brand_products(page: Page):
 
     brands_products = ProductBrandPage(page, selected_brand)
     brands_products.verify_page()
-    
+
     selected_brand = choice(all_brands)
     print(selected_brand)
     brands.click_brand(selected_brand)
 
     brands_products = ProductBrandPage(page, selected_brand)
     brands_products.verify_page()
+
+
+@pytest.mark.parametrize(
+    "search, count",
+    [("winter top", 1),
+        ("jeans", 3),]
+)
+def test_search_products_and_verify_cart_after_login(page: Page, search, count, test_user):
+    """
+    Search products and verify cart after login
+    """
+    homepage = HomePage(page)
+    homepage.access_home()
+    homepage.verify_page()
+
+    homepage.access_products()
+    products = ProductListPage(page)
+    products.verify_page()
+
+    products.search_product(search)
+    searchpage = SearchedProductsPage(page, search_text=search)
+    searchpage.verify_page()
+    searchpage.verify_search_result(count=count, ignore=True)
+    # page.pause()
+
+    selected_products = searchpage.get_searched_products_details()
+    print(selected_products)
+    addToCartModal = AddedToCartModal(page)
+    for idx in range(1, searchpage.get_products_count() + 1):
+        searchpage.add_product_to_cart_by_index(idx)
+        addToCartModal.verify_page()
+        addToCartModal.continue_shopping()
+
+    searchpage.access_cart()
+    cartpage = CartPage(page)
+    cartpage.verify_page()
+    cartpage.verify_cart_items(selected_products)
+
+    cartpage.access_signup_login()
+    firstname, lastname, email, _, password, *_ = test_user.values()
+
+    login_page = SignupLoginPage(page)
+    login_page.verify_page()
+    login_page.login_user(email=email,
+                          password=password)
+    expect(homepage.loggedin_user(f"{firstname} {lastname}")).to_be_visible()
+
+    homepage.access_cart()
+    cartpage.verify_page()
+    cartpage.verify_cart_items(selected_products)
+    cartpage.empty_cart()

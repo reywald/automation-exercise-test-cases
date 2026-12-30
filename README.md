@@ -15,9 +15,9 @@
 - [ ] Test Case 14: Place Order: Register while Checkout
 - [ ] Test Case 15: Place Order: Register before Checkout
 - [ ] Test Case 16: Place Order: Login before Checkout
-- [ ] Test Case 17: Remove Products From Cart
-- [ ] Test Case 18: View Category Products
-- [ ] Test Case 19: View & Cart Brand Products
+- [x] Test Case 17: Remove Products From Cart
+- [x] Test Case 18: View Category Products
+- [x] Test Case 19: View & Cart Brand Products
 - [ ] Test Case 20: Search Products and Verify Cart After Login
 - [ ] Test Case 21: Add review on product
 - [ ] Test Case 22: Add to cart from Recommended items
