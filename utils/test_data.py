@@ -1,6 +1,8 @@
 from faker import Faker
 from pathlib import Path
 
+import pytest
+
 fake = Faker("en_US")
 # Faker.seed(19)
 
@@ -10,7 +12,8 @@ countries = [
 ]
 
 
-def registered_user_details():
+@pytest.fixture(scope="session")
+def test_user():
     return {
         "firstname": "Michael",
         "lastname": "Glover",
@@ -30,7 +33,8 @@ def registered_user_details():
     }
 
 
-def create_user_details():
+@pytest.fixture(scope="function")
+def test_data():
     return {
         "firstname": fake.first_name_male(),
         "lastname": fake.last_name_male(),
@@ -50,7 +54,8 @@ def create_user_details():
     }
 
 
-def contact_us_data():
+@pytest.fixture(scope="function")
+def test_contact():
     return {
         "fullname": fake.name(),
         "email": fake.free_email(),
@@ -70,3 +75,15 @@ def file_data():
         fwrite.write(file_contents)
 
     return full_file_path.absolute()
+
+
+@pytest.fixture(scope="function")
+def test_review(test_user):
+    """
+    Generate a review comprised of a full name, email address and review comments
+    """
+    return {
+        "name": f"{test_user['firstname']} {test_user['lastname']}",
+        "email": test_user["email"],
+        "review": fake.sentence(nb_words=100, variable_nb_words=True)
+    }

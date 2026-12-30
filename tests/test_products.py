@@ -1,6 +1,6 @@
 from playwright.sync_api import expect, Page
 import pytest
-from random import randrange, sample, choice
+from random import randint, randrange, sample, choice
 
 from pages.home_page import HomePage
 from pages.product_list_page import ProductListPage
@@ -10,6 +10,7 @@ from pages.fragments.added_to_cart import AddedToCartModal
 from pages.cart_page import CartPage
 from pages.fragments.category_menu import CategoryMenu
 from pages.fragments.brand_menu import BrandMenu
+from pages.fragments.review_form import ReviewForm
 from pages.product_category_page import ProductCategoryPage
 from pages.product_brand_page import ProductBrandPage
 from pages.signup_login_page import SignupLoginPage
@@ -263,3 +264,28 @@ def test_search_products_and_verify_cart_after_login(page: Page, search, count, 
     cartpage.verify_page()
     cartpage.verify_cart_items(selected_products)
     cartpage.empty_cart()
+
+
+def test_add_review_on_product(page: Page, test_review):
+    """
+    Add review on product
+    """
+    homepage = HomePage(page)
+    homepage.access_home()
+    homepage.verify_page()
+
+    homepage.access_products()
+    product_list_page = ProductListPage(page)
+    product_list_page.verify_page()
+
+    index = randrange(product_list_page.get_products_count())
+    product_list_page.view_product_by_index(index)
+
+    product_page = ProductDetailPage(page)
+    product_page.verify_page()
+
+    review = ReviewForm(page)
+    review.verify_page()
+    # page.pause()
+    review.fill_review_form(**test_review)
+    review.verify_success()
