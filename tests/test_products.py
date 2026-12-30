@@ -11,6 +11,7 @@ from pages.cart_page import CartPage
 from pages.fragments.category_menu import CategoryMenu
 from pages.fragments.brand_menu import BrandMenu
 from pages.fragments.review_form import ReviewForm
+from pages.fragments.recommended_items import RecommendedItems
 from pages.product_category_page import ProductCategoryPage
 from pages.product_brand_page import ProductBrandPage
 from pages.signup_login_page import SignupLoginPage
@@ -289,3 +290,28 @@ def test_add_review_on_product(page: Page, test_review):
     # page.pause()
     review.fill_review_form(**test_review)
     review.verify_success()
+
+
+def test_add_to_cart_from_recommended_items(page: Page):
+    """
+    Add to cart from recommended items
+    """
+    homepage = HomePage(page)
+    homepage.access_home()
+    homepage.verify_page()
+
+    recommendeds = RecommendedItems(page)
+    recommendeds.verify_page()
+    # page.pause()
+    print(recommendeds.get_products_count())
+    index = randint(1, recommendeds.get_products_count())
+    selected_products = [recommendeds.get_selected_product_by_index(index)]
+    recommendeds.add_product_to_cart_by_index(index)
+
+    addToCartModal = AddedToCartModal(page)
+    addToCartModal.verify_page()
+    addToCartModal.view_cart()
+
+    cartpage = CartPage(page)
+    cartpage.verify_page()
+    cartpage.verify_cart_items(selected_products)
